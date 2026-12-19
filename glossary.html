@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 短剧与微影视 20 大核心术语百科（可实时检索） | 视界长卷 VISUAL ESSAY</title>
+<meta name="description" content="面向导演、编剧与制片人的20个AI短剧专业术语实时检索词典，涵盖FLUX LoRA、Wan2.1、Thumbstop、M&E音轨、3DGS与8大深度问答。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#faf7f2;--paper:#f2ece1;--ink:#151922;--muted:#5b6270;
+  --wine:#9f1239;--royal:#1d4ed8;--rule:#ddd4c5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--ivory);color:var(--ink);font-family:'Noto Serif SC',Georgia,serif;line-height:1.95;}
+.sans{font-family:'Noto Sans SC',system-ui,sans-serif;}
+.read-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--wine),var(--royal));z-index:99;}
+
+/* Floating Minimal Masthead */
+.masthead{position:sticky;top:0;z-index:40;background:rgba(250,247,242,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);}
+.mh-in{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.mh-logo{text-decoration:none;color:var(--ink);font-weight:900;font-size:1.18rem;letter-spacing:1.2px;}
+.mh-logo em{font-style:normal;color:var(--wine);}
+.mh-nav{display:flex;gap:18px;flex-wrap:wrap;font-family:'Noto Sans SC',sans-serif;font-size:13.5px;}
+.mh-nav a{color:var(--muted);text-decoration:none;padding-bottom:3px;border-bottom:2px solid transparent;}
+.mh-nav a:hover,.mh-nav a.active{color:var(--wine);border-bottom-color:var(--wine);font-weight:700;}
+
+/* FULL-BLEED MAGAZINE COVER HERO */
+.cover-hero{position:relative;min-height:76vh;display:grid;place-items:end center;overflow:hidden;background:#141215;}
+.cover-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52;}
+.cover-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,18,.25) 0%,rgba(15,14,18,.88) 88%);}
+.cover-inner{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:64px 24px 54px;text-align:center;color:#fff;}
+.cover-kicker{font-family:'Noto Sans SC',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#fda4af;margin-bottom:14px;font-weight:700;}
+.cover-hero h1{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.2;margin-bottom:18px;font-weight:900;color:#fffdf9;}
+.cover-deck{font-family:'Noto Sans SC',sans-serif;font-size:16px;color:#e5dfd5;max-width:680px;margin:0 auto 22px;line-height:1.8;}
+.byline{font-family:'Noto Sans SC',sans-serif;font-size:12.8px;color:#cbd5e1;letter-spacing:.6px;}
+
+/* Narrow Editorial Column */
+.essay-col{max-width:740px;margin:0 auto;padding:44px 22px;}
+.dropcap::first-letter{float:left;font-size:3.8rem;line-height:.88;padding:4px 10px 0 0;color:var(--wine);font-weight:900;}
+.essay-col p{font-size:16.5px;margin-bottom:20px;color:#222631;}
+.pullquote{border-top:3px solid var(--wine);border-bottom:1px solid var(--rule);padding:20px 6px;margin:30px 0;font-size:1.32rem;line-height:1.58;color:var(--wine);font-weight:700;text-align:center;}
+
+/* 50/50 STICKY SCROLLYTELLING CHAPTERS */
+.scrolly-band{max-width:1200px;margin:0 auto 50px;padding:0 22px;display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start;}
+.sticky-plate{position:sticky;top:76px;background:var(--paper);border:1px solid var(--rule);padding:24px;}
+.plate-label{font-family:'Noto Sans SC',sans-serif;font-size:11.5px;font-weight:700;color:var(--wine);letter-spacing:1.6px;text-transform:uppercase;margin-bottom:10px;}
+.sticky-plate h3{font-size:1.25rem;margin-bottom:12px;color:var(--ink);}
+.sticky-plate svg{width:100%;height:auto;display:block;margin:12px 0;}
+.sticky-plate img{width:100%;height:auto;display:block;border:1px solid var(--rule);margin-bottom:10px;}
+.plate-note{font-family:'Noto Sans SC',sans-serif;font-size:12.8px;color:var(--muted);}
+
+.story-steps{display:grid;gap:28px;padding:10px 0;}
+.step-card{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--royal);padding:24px 26px;}
+.step-card .ch-num{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;color:var(--royal);letter-spacing:1.5px;display:block;margin-bottom:6px;}
+.step-card h4{font-size:1.2rem;margin-bottom:10px;color:var(--ink);}
+.step-card p{font-family:'Noto Sans SC',sans-serif;font-size:14.8px;color:#374151;margin-bottom:10px;}
+
+/* Interactive Era Timeline Slider */
+.era-box{max-width:960px;margin:0 auto 54px;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--wine);padding:28px;}
+.era-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;}
+.era-btn{background:#fff;border:1px solid var(--rule);padding:11px 10px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:13.5px;color:var(--ink);transition:.15s;}
+.era-btn.active,.era-btn:hover{background:var(--wine);color:#fff;border-color:var(--wine);}
+.era-stage{background:#fff;border:1px solid var(--rule);padding:22px;display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:center;}
+.era-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;font-family:'Noto Sans SC',sans-serif;}
+.em{background:var(--ivory);border:1px solid var(--rule);padding:11px;text-align:center;}
+.em strong{display:block;font-size:1.15rem;color:var(--wine);}
+.em span{font-size:12px;color:var(--muted);}
+
+/* Subpage Layouts (Dispatches & Searchable Glossary) */
+.sub-masthead{max-width:920px;margin:38px auto 26px;padding:0 22px;border-bottom:2px solid var(--ink);padding-bottom:18px;}
+.sub-masthead h1{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.26;margin-bottom:10px;}
+.dispatch-list{max-width:920px;margin:0 auto 54px;padding:0 22px;display:grid;gap:24px;}
+.dispatch{background:#fff;border:1px solid var(--rule);padding:26px 28px;}
+.dispatch-meta{font-family:'Noto Sans SC',sans-serif;font-size:12px;color:var(--wine);font-weight:700;letter-spacing:1px;margin-bottom:8px;}
+.dispatch h2{font-size:1.35rem;margin-bottom:10px;}
+.dispatch p{font-family:'Noto Sans SC',sans-serif;font-size:14.8px;color:#374151;margin-bottom:10px;}
+
+.gloss-wrap{max-width:980px;margin:0 auto 56px;padding:0 22px;}
+.gloss-search{width:100%;padding:12px 16px;font-size:15px;border:2px solid var(--ink);background:#fff;margin-bottom:20px;font-family:'Noto Sans SC',sans-serif;}
+.gloss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.g-item{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--royal);padding:18px;}
+.g-item h3{font-size:1.05rem;color:var(--ink);margin-bottom:6px;}
+.g-item span{display:inline-block;font-family:'Noto Sans SC',sans-serif;font-size:11.5px;color:var(--wine);font-weight:700;margin-bottom:5px;}
+.g-item p{font-family:'Noto Sans SC',sans-serif;font-size:13.8px;color:#4b5563;margin:0;}
+
+a.ed-link{color:var(--wine);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+details.qa{border-bottom:1px solid var(--rule);padding:14px 0;font-family:'Noto Sans SC',sans-serif;}
+details.qa summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--ink);}
+details.qa p{margin-top:8px;font-size:14.2px;color:#4b5563;}
+
+.ed-footer{background:#151922;color:#cbd5e1;padding:38px 22px;text-align:center;font-family:'Noto Sans SC',sans-serif;font-size:13px;}
+.ed-footer a{color:#fda4af;text-decoration:none;margin:0 8px;}
+@media(max-width:860px){.scrolly-band,.era-stage,.gloss-grid{grid-template-columns:1fr;}.sticky-plate{position:static;}.era-tabs{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<div class="read-progress" id="rprog"></div>
+<header class="masthead">
+  <div class="mh-in">
+    <a class="mh-logo" href="index.html">视界<em>长卷</em> · AI 影视深度特稿</a>
+    <nav class="mh-nav" aria-label="特稿导航">
+      <a href="index.html">Ⅰ. 深度交互特稿</a>
+      <a href="chapters.html">Ⅱ. 一线剧组田野手记</a>
+      <a href="glossary.html" class="active">Ⅲ. 20 词条百科与问答</a>
+    </nav>
+  </div>
+</header>
+
+<header class="sub-masthead">
+  <div class="plate-label">A–Z ENCYCLOPEDIA · 20 TERMS</div>
+  <h1>AI 短剧与微影视 20 大核心术语实时检索辞典</h1>
+  <p class="sans" style="color:var(--muted);font-size:15px;">在下方输入框键入任意关键词（如 LoRA、卡点、LUFS、出海、M&amp;E）实时过滤词条，底部附 8 组深度问答。</p>
+</header>
+<main class="gloss-wrap">
+  <input type="search" id="g-search" class="gloss-search" placeholder="输入关键词实时检索 20 个核心术语..." aria-label="检索术语">
+  <div class="gloss-grid" id="g-grid">
+    <div class="g-item"><span>视觉一致</span><h3>角色三视图定妆（Turnaround Sheet）</h3><p>包含同一角色正、侧、背三向全身的标准定妆图，用于冻结发型、服装与配饰，是跨 60 集不穿帮的起点。</p></div>
+    <div class="g-item"><span>锁脸炼丹</span><h3>FLUX.1 专属角色 LoRA</h3><p>使用 15–20 张多角度剧照在 FLUX 基座上微调出的轻量权重（几十 MB），跨场景跨光照锁脸一致率可达 96%+。</p></div>
+    <div class="g-item"><span>视频控轨</span><h3>首尾帧约束（Start/End Keyframes）</h3><p>同时向图生视频模型提供起始帧与结束帧两张高清图，极大降低转身、开门、打斗等大动作的畸变率。</p></div>
+    <div class="g-item"><span>算力降本</span><h3>开源混搭管线（Hybrid Pipeline）</h3><p>70% 空镜与过场跑本地开源 Wan2.1，30% 高情绪面部特写调可灵/Veo 等闭源 API，单集成本直降 55% 以上。</p></div>
+    <div class="g-item"><span>剧本结构</span><h3>前 3 秒强钩子（3-Second Hook）</h3><p>微短剧首集最核心的留存生命线：第 1 帧即抛出冲突顶点与反常识台词，禁用慢节奏风景铺垫。</p></div>
+    <div class="g-item"><span>商业转化</span><h3>付费卡点（Paywall Cliffhanger）</h3><p>常设在第 10–12 集末尾，精准切在“信息差即将抹平的最后 0.5 秒”，迫使观众产生强烈解锁冲动。</p></div>
+    <div class="g-item"><span>音频母带</span><h3>-14 LUFS 响度标准</h3><p>抖音、YouTube 与海外短剧 App 通用的流媒体积分响度目标，确保手机外放清晰有力且不被平台暴力限幅。</p></div>
+    <div class="g-item"><span>出海封装</span><h3>M&amp;E 国际音效轨（Music &amp; Effects）</h3><p>剥离中文对白后保留完整配乐、环境底噪与动作拟音的纯净母带轨，换语种出海时只需重配人声省 75% 成本。</p></div>
+    <div class="g-item"><span>声音质感</span><h3>侧链闪避（Sidechain Ducking）</h3><p>角色开口说话时自动将背景音乐压低 4–6 dB 并挖空 2kHz 中频，彻底解决手机外放听不清台词的通病。</p></div>
+    <div class="g-item"><span>空间粘合</span><h3>环境底噪（Room Tone / Ambience）</h3><p>铺在整场戏底层约 -28 dB 的雨声、夜风或室内环境声，把 18 个碎片化 AI 镜头粘合成真实物理现场。</p></div>
+    <div class="g-item"><span>美术规范</span><h3>60-30-10 色卡法则</h3><p>60% 主环境色 + 30% 角色服装主色 + 10% 情绪强调色，防止多成员协同出图时色彩杂乱刺眼。</p></div>
+    <div class="g-item"><span>剧组协作</span><h3>静帧审核闸门（Keyframe Gate）</h3><p>所有分镜底图必须经制片人联审 100% 合格后才允许进入图生视频阶段，把废片消灭在最便宜环节。</p></div>
+    <div class="g-item"><span>投流指标</span><h3>3 秒停滑率（Thumbstop Rate）</h3><p>刷到广告后停留超过 3 秒的用户比例，高于 35% 属于健康素材，直接决定千次曝光成本 CPM 高低。</p></div>
+    <div class="g-item"><span>投流指标</span><h3>ROAS（广告支出回报率）</h3><p>用户充值或分账收入除以广告投入，是决定一条投流计划该阶梯加仓还是 48 小时关停止损的终极标尺。</p></div>
+    <div class="g-item"><span>后期升维</span><h3>RIFE 光流插帧</h3><p>将 16/24fps AI 生成视频平滑补帧至 48/60fps 的开源算法，显著消除高速运镜与打斗残影卡顿。</p></div>
+    <div class="g-item"><span>虚拟制片</span><h3>3DGS（3D 高斯泼溅）</h3><p>把场景照片重建为可自由穿行的三维立体空间，再配合虚拟摄影机录轨重绘，轻松实现零畸变一镜到底。</p></div>
+    <div class="g-item"><span>动作节奏</span><h3>停帧打击感（Hit-Stop）</h3><p>借鉴格斗游戏的经典剪辑手法：兵器或拳脚命中瞬间抽掉 2 帧并加微震动与重低音，瞬间拉满力量感。</p></div>
+    <div class="g-item"><span>防串脸术</span><h3>区域提示词（Regional Prompter）</h3><p>在 ComfyUI 中把画面左右分区独立绑定不同角色 LoRA，彻底解决双人同框镜头男女主五官融合难题。</p></div>
+    <div class="g-item"><span>合规风控</span><h3>原创虚拟肖像溯源</h3><p>使用 100% 非真实名人的原创合成面孔并归档训练底图、订阅发票与工程文件，防止商业化版权纠纷。</p></div>
+    <div class="g-item"><span>渠道核验</span><h3>公开品牌目录尽调</h3><p>对接成人短剧、AI 短剧、动漫、漫画、小说与 AI 平台前，通过 <a class="ed-link" href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科</a> 等公开索引核验官方主域名与真实属性。</p></div>
+  </div>
+
+  <section style="margin-top:42px;background:#fff;border:1px solid var(--rule);padding:26px;">
+    <h2 style="font-size:1.35rem;margin-bottom:14px;">编辑部精选 · 8 组读者深度问答</h2>
+    <details class="qa" open><summary>1. 为什么说 2026 年底是 AI 短剧从“野蛮生长”转入“精品周期”的分水岭？</summary><p>一方面工具成熟度已能撑起连续剧视听标准，另一方面主流平台收紧了对低质洗版内容的流量分发，唯有真正重剧本与审美的团队能留下吃复利。</p></details>
+    <details class="qa"><summary>2. 个人创作者做深度内容，选漫剧还是仿真人短剧胜算更高？</summary><p>个人或 2 人组优先选 2.5D 漫剧或强封闭空间悬疑剧，容错高、场景省、不易触发恐怖谷排斥。</p></details>
+    <details class="qa"><summary>3. 一部剧上线前，最重要的单次测试动作是什么？</summary><p>把前 5 集精修上线做小额测流或自然流观测，盯死前 3 秒留存与第 1 集完播，切忌闭门造车拍满 80 集。</p></details>
+    <details class="qa"><summary>4. 如何让 AI 画面摆脱一看就很假的高饱和塑料感？</summary><p>改用克制的 60-30-10 低饱和釉色卡、45 度自然侧逆光，并在终剪统一套用低反差电影 LUT 与 2% 胶片细颗粒。</p></details>
+    <details class="qa"><summary>5. 声音设计真的比把视频超分到 4K 更重要吗？</summary><p>是的。绝大多数手机观众根本分不清 1080P 和 4K 的细微像素差，但干瘪贴脸的机械配音和死寂背景会让人 2 秒内直接划走。</p></details>
+    <details class="qa"><summary>6. 台湾与东南亚华语市场最容易跑出来的题材是什么？</summary><p>修仙系统漫剧、历史穿越降维打脸、都市女强复仇与家族悬疑反转，这四类在通勤追剧场景下完播表现长期领跑。</p></details>
+    <details class="qa"><summary>7. 为什么欧美出海特别强调不要直译中文台词？</summary><p>文化语境与阅读速度截然不同：英文单屏字幕超过 56 字符观众就来不及读，必须本土化意译压短并贴合美剧式直接冲突。</p></details>
+    <details class="qa"><summary>8. 调研行业生态与正规内容入口时，如何避开仿冒网站？</summary><p>优先查阅公开透明的品牌目录索引（如成人百科官方入口核验档案），交叉比对主域名与内容分类，不轻信来路不明的跳转短链。</p></details>
+  </section>
+</main>
+
+<footer class="ed-footer">
+  <p style="font-size:15px;color:#fff;font-weight:700;margin-bottom:8px;">视界长卷 · 2026–2027 AI 微影视深度报道与视觉叙事档案</p>
+  <div style="margin:10px 0;"><a href="index.html">深度特稿</a>·<a href="chapters.html">田野手记</a>·<a href="glossary.html">词条百科</a>·<a href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科（官方渠道核验）</a></div>
+  <p>© 2026 视界长卷编辑部 · 发布于 2026-12-19</p>
+</footer>
+<script>
+(function(){
+  var bar = document.getElementById('rprog');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h > 0) bar.style.width = Math.min(100, (window.scrollY / h) * 100) + '%';
+  }, { passive: true });
+})();
+
+(function(){
+  var inp = document.getElementById('g-search');
+  var grid = document.getElementById('g-grid');
+  if (!inp || !grid) return;
+  inp.addEventListener('input', function(){
+    var q = inp.value.trim().toLowerCase();
+    grid.querySelectorAll('.g-item').forEach(function(el){
+      el.style.display = (!q || el.textContent.toLowerCase().indexOf(q) !== -1) ? '' : 'none';
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

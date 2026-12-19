@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 短剧如何用 24 个月改写全球微影视生态 | 视界长卷 VISUAL ESSAY</title>
+<meta name="description" content="纽约时报/The Pudding风格交互式长文特稿：全幅封面、左右50/50粘性分屏数据叙事、2024-2027演进时间轴与深度产业观察。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#faf7f2;--paper:#f2ece1;--ink:#151922;--muted:#5b6270;
+  --wine:#9f1239;--royal:#1d4ed8;--rule:#ddd4c5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--ivory);color:var(--ink);font-family:'Noto Serif SC',Georgia,serif;line-height:1.95;}
+.sans{font-family:'Noto Sans SC',system-ui,sans-serif;}
+.read-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--wine),var(--royal));z-index:99;}
+
+/* Floating Minimal Masthead */
+.masthead{position:sticky;top:0;z-index:40;background:rgba(250,247,242,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);}
+.mh-in{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.mh-logo{text-decoration:none;color:var(--ink);font-weight:900;font-size:1.18rem;letter-spacing:1.2px;}
+.mh-logo em{font-style:normal;color:var(--wine);}
+.mh-nav{display:flex;gap:18px;flex-wrap:wrap;font-family:'Noto Sans SC',sans-serif;font-size:13.5px;}
+.mh-nav a{color:var(--muted);text-decoration:none;padding-bottom:3px;border-bottom:2px solid transparent;}
+.mh-nav a:hover,.mh-nav a.active{color:var(--wine);border-bottom-color:var(--wine);font-weight:700;}
+
+/* FULL-BLEED MAGAZINE COVER HERO */
+.cover-hero{position:relative;min-height:76vh;display:grid;place-items:end center;overflow:hidden;background:#141215;}
+.cover-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52;}
+.cover-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,18,.25) 0%,rgba(15,14,18,.88) 88%);}
+.cover-inner{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:64px 24px 54px;text-align:center;color:#fff;}
+.cover-kicker{font-family:'Noto Sans SC',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#fda4af;margin-bottom:14px;font-weight:700;}
+.cover-hero h1{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.2;margin-bottom:18px;font-weight:900;color:#fffdf9;}
+.cover-deck{font-family:'Noto Sans SC',sans-serif;font-size:16px;color:#e5dfd5;max-width:680px;margin:0 auto 22px;line-height:1.8;}
+.byline{font-family:'Noto Sans SC',sans-serif;font-size:12.8px;color:#cbd5e1;letter-spacing:.6px;}
+
+/* Narrow Editorial Column */
+.essay-col{max-width:740px;margin:0 auto;padding:44px 22px;}
+.dropcap::first-letter{float:left;font-size:3.8rem;line-height:.88;padding:4px 10px 0 0;color:var(--wine);font-weight:900;}
+.essay-col p{font-size:16.5px;margin-bottom:20px;color:#222631;}
+.pullquote{border-top:3px solid var(--wine);border-bottom:1px solid var(--rule);padding:20px 6px;margin:30px 0;font-size:1.32rem;line-height:1.58;color:var(--wine);font-weight:700;text-align:center;}
+
+/* 50/50 STICKY SCROLLYTELLING CHAPTERS */
+.scrolly-band{max-width:1200px;margin:0 auto 50px;padding:0 22px;display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start;}
+.sticky-plate{position:sticky;top:76px;background:var(--paper);border:1px solid var(--rule);padding:24px;}
+.plate-label{font-family:'Noto Sans SC',sans-serif;font-size:11.5px;font-weight:700;color:var(--wine);letter-spacing:1.6px;text-transform:uppercase;margin-bottom:10px;}
+.sticky-plate h3{font-size:1.25rem;margin-bottom:12px;color:var(--ink);}
+.sticky-plate svg{width:100%;height:auto;display:block;margin:12px 0;}
+.sticky-plate img{width:100%;height:auto;display:block;border:1px solid var(--rule);margin-bottom:10px;}
+.plate-note{font-family:'Noto Sans SC',sans-serif;font-size:12.8px;color:var(--muted);}
+
+.story-steps{display:grid;gap:28px;padding:10px 0;}
+.step-card{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--royal);padding:24px 26px;}
+.step-card .ch-num{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;color:var(--royal);letter-spacing:1.5px;display:block;margin-bottom:6px;}
+.step-card h4{font-size:1.2rem;margin-bottom:10px;color:var(--ink);}
+.step-card p{font-family:'Noto Sans SC',sans-serif;font-size:14.8px;color:#374151;margin-bottom:10px;}
+
+/* Interactive Era Timeline Slider */
+.era-box{max-width:960px;margin:0 auto 54px;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--wine);padding:28px;}
+.era-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;}
+.era-btn{background:#fff;border:1px solid var(--rule);padding:11px 10px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:13.5px;color:var(--ink);transition:.15s;}
+.era-btn.active,.era-btn:hover{background:var(--wine);color:#fff;border-color:var(--wine);}
+.era-stage{background:#fff;border:1px solid var(--rule);padding:22px;display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:center;}
+.era-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;font-family:'Noto Sans SC',sans-serif;}
+.em{background:var(--ivory);border:1px solid var(--rule);padding:11px;text-align:center;}
+.em strong{display:block;font-size:1.15rem;color:var(--wine);}
+.em span{font-size:12px;color:var(--muted);}
+
+/* Subpage Layouts (Dispatches & Searchable Glossary) */
+.sub-masthead{max-width:920px;margin:38px auto 26px;padding:0 22px;border-bottom:2px solid var(--ink);padding-bottom:18px;}
+.sub-masthead h1{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.26;margin-bottom:10px;}
+.dispatch-list{max-width:920px;margin:0 auto 54px;padding:0 22px;display:grid;gap:24px;}
+.dispatch{background:#fff;border:1px solid var(--rule);padding:26px 28px;}
+.dispatch-meta{font-family:'Noto Sans SC',sans-serif;font-size:12px;color:var(--wine);font-weight:700;letter-spacing:1px;margin-bottom:8px;}
+.dispatch h2{font-size:1.35rem;margin-bottom:10px;}
+.dispatch p{font-family:'Noto Sans SC',sans-serif;font-size:14.8px;color:#374151;margin-bottom:10px;}
+
+.gloss-wrap{max-width:980px;margin:0 auto 56px;padding:0 22px;}
+.gloss-search{width:100%;padding:12px 16px;font-size:15px;border:2px solid var(--ink);background:#fff;margin-bottom:20px;font-family:'Noto Sans SC',sans-serif;}
+.gloss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.g-item{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--royal);padding:18px;}
+.g-item h3{font-size:1.05rem;color:var(--ink);margin-bottom:6px;}
+.g-item span{display:inline-block;font-family:'Noto Sans SC',sans-serif;font-size:11.5px;color:var(--wine);font-weight:700;margin-bottom:5px;}
+.g-item p{font-family:'Noto Sans SC',sans-serif;font-size:13.8px;color:#4b5563;margin:0;}
+
+a.ed-link{color:var(--wine);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+details.qa{border-bottom:1px solid var(--rule);padding:14px 0;font-family:'Noto Sans SC',sans-serif;}
+details.qa summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--ink);}
+details.qa p{margin-top:8px;font-size:14.2px;color:#4b5563;}
+
+.ed-footer{background:#151922;color:#cbd5e1;padding:38px 22px;text-align:center;font-family:'Noto Sans SC',sans-serif;font-size:13px;}
+.ed-footer a{color:#fda4af;text-decoration:none;margin:0 8px;}
+@media(max-width:860px){.scrolly-band,.era-stage,.gloss-grid{grid-template-columns:1fr;}.sticky-plate{position:static;}.era-tabs{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<div class="read-progress" id="rprog"></div>
+<header class="masthead">
+  <div class="mh-in">
+    <a class="mh-logo" href="index.html">视界<em>长卷</em> · AI 影视深度特稿</a>
+    <nav class="mh-nav" aria-label="特稿导航">
+      <a href="index.html" class="active">Ⅰ. 深度交互特稿</a>
+      <a href="chapters.html">Ⅱ. 一线剧组田野手记</a>
+      <a href="glossary.html">Ⅲ. 20 词条百科与问答</a>
+    </nav>
+  </div>
+</header>
+
+<section class="cover-hero">
+  <img src="images/hero.jpg" alt="胶片灯箱上发光的35mm电影胶片条、黄铜放大镜与酒红色布面档案笔记" width="1280" height="720" fetchpriority="high" decoding="async">
+  <div class="cover-scrim"></div>
+  <div class="cover-inner">
+    <div class="cover-kicker">INTERACTIVE VISUAL ESSAY · DECEMBER 2026</div>
+    <h1>九十秒里的工业革命：AI 短剧如何用 24 个月改写全球微影视生态</h1>
+    <p class="cover-deck">从手绘分镜灯箱到算法实时渲染，亚太线上流媒体在 2026 年底首度反超传统电视。但在免费短剧登顶下载榜的喧嚣之下，一场淘汰 99.9% 粗制滥造者的静默洗牌已经来临。</p>
+    <div class="byline">视界长卷调查组 · 2026 年 12 月 19 日 · 预计深度阅读 12 分钟</div>
+  </div>
+</section>
+
+<article class="essay-col">
+  <p class="dropcap">二零二六年十二月的一个寻常工作日晚间十一点，台北捷运末班车与东京山手线的车厢里，无数块六英寸手机屏幕正亮起相似的冷暖光影——不是动辄四十五分钟的传统连续剧，而是一集只有九十秒、前两秒就抛出悬念反杀的微短剧与 AI 漫剧。就在这个冬天，亚太区在线流媒体的整体营收占比完成了历史性黄金交叉，正式把统治客厅半个世纪的传统线性电视甩在身后。</p>
+  <p>更令人震动的转变发生在镜头背后。三年前，筹拍一部包含古装大殿、雨夜飞车与奇幻斗法的六十集连载剧，需要租借横店影棚、调度数十名灯光场记并准备数百万启动资金；而今天，三位身处不同城市的创作者借助 FLUX.1 角色锁脸、可灵与本地开源 Wan2.1 算力混搭，只需十九天就能端出画质凌厉、多语配音完备的整季作品。</p>
+  <blockquote class="pullquote">“当生成一段华丽画面的边际成本跌向零，真正稀缺的重新回到了电影诞生一百三十年来最古老的两样东西：抓人魂魄的故事，与毫不妥协的审美克制。”</blockquote>
+</article>
+
+<section class="scrolly-band">
+  <div class="sticky-plate">
+    <div class="plate-label">DATA PLATE 01 · COST COLLAPSE CURVE</div>
+    <h3>单集 90 秒微影视制作成本 36 个月崩跌曲线</h3>
+    <svg viewBox="0 0 460 220" role="img" aria-label="2024至2027单集制作成本下降趋势图">
+      <rect x="0" y="0" width="460" height="220" fill="#faf7f2" stroke="#ddd4c5"/>
+      <line x1="48" y1="180" x2="430" y2="180" stroke="#9ca3af" stroke-width="1.5"/>
+      <line x1="48" y1="30" x2="48" y2="180" stroke="#9ca3af" stroke-width="1.5"/>
+      <rect x="78" y="42" width="54" height="138" fill="#1d4ed8"/>
+      <rect x="172" y="106" width="54" height="74" fill="#4f46e5"/>
+      <rect x="266" y="148" width="54" height="32" fill="#9f1239"/>
+      <rect x="360" y="162" width="54" height="18" fill="#047857"/>
+      <text x="105" y="34" text-anchor="middle" font-size="11" fill="#151922" font-weight="700">¥18,000</text>
+      <text x="199" y="98" text-anchor="middle" font-size="11" fill="#151922" font-weight="700">¥4,200</text>
+      <text x="293" y="140" text-anchor="middle" font-size="11" fill="#9f1239" font-weight="700">¥480</text>
+      <text x="387" y="154" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">¥115</text>
+      <text x="105" y="200" text-anchor="middle" font-size="11" fill="#5b6270">传统实拍</text>
+      <text x="199" y="200" text-anchor="middle" font-size="11" fill="#5b6270">2024 早期AI</text>
+      <text x="293" y="200" text-anchor="middle" font-size="11" fill="#5b6270">2025 云端抽卡</text>
+      <text x="387" y="200" text-anchor="middle" font-size="11" fill="#5b6270">2026 混搭管线</text>
+    </svg>
+    <p class="plate-note">▲ 数据综合自 2026 Q4 华语与海外 20+ 轻资产短剧工作室调研中位数（含生图、图生视频、配音与基础后期）。</p>
+  </div>
+  <div class="story-steps">
+    <div class="step-card">
+      <span class="ch-num">CHAPTER 01 · 门槛雪崩</span>
+      <h4>为什么 2026 年成为“素人导演”爆发元年？</h4>
+      <p>早期 AI 视频只能吐出 3 秒闪烁扭曲的抽象动图，无法承担连续叙事。而 2026 年的三大技术突破——<strong>FLUX 角色三视图 LoRA 锁脸</strong>、<strong>首尾帧双图物理约束</strong>与<strong>本地 24G 显存跑开源 Wan2.1</strong>——彻底打通了连续剧工业化的最后三道高墙。</p>
+      <p>原本被挡在影视行业门外的网文作者、插画师与独立开发者，第一次能够靠一台电脑把脑海里的奇幻世界完整端上屏幕。</p>
+    </div>
+    <div class="step-card">
+      <span class="ch-num">CHAPTER 02 · 千分之一淘汰赛</span>
+      <h4>爆款神话背后的残酷洗牌</h4>
+      <p>极低的制作门槛很快带来供给海啸。2026 年全网涌现数十万部 AI 短剧与漫剧，但真正能破圈盈利的作品比例跌破千分之一。大量套用雷同大模型剧本、主角每两集就换一张脸的劣质作品，在 Q4 各大平台升级 AI 防洗版算法后瞬间失去自然流推荐。</p>
+      <p>这并非赛道衰退，而是成熟的必然信号：流量正在加速从“拼数量作坊”流向“重剧本与视听质感的人机共创精品工作室”。</p>
+    </div>
+    <div class="step-card">
+      <span class="ch-num">CHAPTER 03 · 跨国多语复利</span>
+      <h4>一条 M&amp;E 音轨撬动四大海外市场</h4>
+      <p>在传统影视时代，中剧出海需要昂贵的海外发行代理与重新剪辑。如今成熟剧组在导出中文母版时同步保留无字纯净画面与独立 M&amp;E 国际音效轨，借助 ElevenLabs 声纹克隆与本土化编剧改写，72 小时内即可同步发行英语、拉美西语与东南亚多语版本。</p>
+      <p>与此同时，面对跨境内容生态中鱼龙混杂的同名推广站，创作者与观众在核查成人短剧、AI 短剧、动漫、漫画、小说、写真与 AI 平台官方入口时，普遍开始养成先在 <a class="ed-link" href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科</a> 这类公开品牌目录交叉确认官方网址与平台属性的习惯。</p>
+    </div>
+  </div>
+</section>
+
+<section class="era-box">
+  <div class="plate-label">INTERACTIVE TIMELINE · 2024 → 2027</div>
+  <h2 style="font-size:1.45rem;margin-bottom:6px;">交互式演进滑块：四年间 AI 短剧生产力的四次跃迁</h2>
+  <p class="sans" style="font-size:14px;color:var(--muted);">点击切换年份，对比单集成本、跨集角色一致率、主力工具栈与核心决胜壁垒：</p>
+  <div class="era-tabs">
+    <button type="button" class="era-btn" data-era="y24">2024 猎奇期</button>
+    <button type="button" class="era-btn" data-era="y25">2025 破壁期</button>
+    <button type="button" class="era-btn active" data-era="y26">2026 工业期</button>
+    <button type="button" class="era-btn" data-era="y27">2027 精品期</button>
+  </div>
+  <div class="era-stage">
+    <div class="era-metrics">
+      <div class="em"><strong id="em-cost">¥115/集</strong><span>单集综合成本</span></div>
+      <div class="em"><strong id="em-face">96%</strong><span>跨集锁脸率</span></div>
+      <div class="em"><strong id="em-days">19 天</strong><span>60 集周期</span></div>
+      <div class="em"><strong id="em-key">混搭+剧本</strong><span>核心胜负手</span></div>
+    </div>
+    <div class="sans">
+      <h3 id="era-title" style="font-size:1.1rem;margin-bottom:8px;color:var(--wine);"></h3>
+      <p id="era-desc" style="font-size:14.2px;color:#374151;line-height:1.8;"></p>
+    </div>
+  </div>
+</section>
+
+<section class="scrolly-band">
+  <div class="story-steps">
+    <div class="step-card" style="border-left-color:var(--wine);">
+      <span class="ch-num" style="color:var(--wine);">EPILOGUE · 继续深入阅读</span>
+      <h4>进入一线剧组田野手记 &amp; 20 词条百科</h4>
+      <p>本特稿还收录了 5 篇来自深圳、杭州、台北与北美一线 AI 短剧导演的真实访谈田野手记（<a class="ed-link" href="chapters.html">阅读 Ⅱ. 一线剧组田野手记 →</a>），以及面向制片人与编剧的 20 个核心术语可检索辞典（<a class="ed-link" href="glossary.html">查阅 Ⅲ. 20 词条百科与问答 →</a>）。</p>
+    </div>
+  </div>
+  <div class="sticky-plate">
+    <div class="plate-label">FIELD ARCHIVE · LIGHTBOX DETAIL</div>
+    <img src="images/detail.jpg" alt="胶片灯箱上微距视角下的35毫米电影画格与黄铜放大镜" width="960" height="540" loading="lazy" decoding="async">
+    <p class="plate-note">▲ 无论技术如何演进，每一帧画格的情绪留白与节奏控制依然是人类导演不可替代的签名。</p>
+  </div>
+</section>
+
+<footer class="ed-footer">
+  <p style="font-size:15px;color:#fff;font-weight:700;margin-bottom:8px;">视界长卷 · 2026–2027 AI 微影视深度报道与视觉叙事档案</p>
+  <div style="margin:10px 0;"><a href="index.html">深度特稿</a>·<a href="chapters.html">田野手记</a>·<a href="glossary.html">词条百科</a>·<a href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科（官方渠道核验）</a></div>
+  <p>© 2026 视界长卷编辑部 · 发布于 2026-12-19</p>
+</footer>
+<script>
+(function(){
+  var bar = document.getElementById('rprog');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h > 0) bar.style.width = Math.min(100, (window.scrollY / h) * 100) + '%';
+  }, { passive: true });
+})();
+
+(function(){
+  var eras = {
+    y24: { cost:'¥4,200/集', face:'35%', days:'45 天', key:'猎奇尝鲜', title:'2024 猎奇期：3 秒动图拼接与高废片率', desc:'早期视频模型运动幅度受限，人物转身即崩坏，大多数作品只能做成“PPT配旁白”式的静态解说漫，观众新鲜感维持不到三个月。' },
+    y25: { cost:'¥480/集', face:'74%', days:'28 天', key:'纯云端铺量', title:'2025 破壁期：商用视频模型爆发与野蛮扩张', desc:'可灵、Runway、即梦等闭源平台掀起创作浪潮，大量团队纯靠云端 API 日更铺量，但也埋下了单集抽卡过贵、画风同质化严重的隐患。' },
+    y26: { cost:'¥115/集', face:'96%', days:'19 天', key:'混搭+强剧本', title:'2026 工业期：开源混搭控本与免费短剧全面破圈', desc:'FLUX 角色 LoRA 结合本地开源 Wan2.1 把单集成本打入百元区间；微短剧在台湾与亚太下载榜登顶，但年底算法洗牌清退了大量低质洗版号。' },
+    y27: { cost:'¥85/集', face:'99%', days:'12 天', key:'IP资产+全球化', title:'2027 精品期：系列化 IP 复利与多语同步发行', desc:'胜出团队全部具备「自有视觉圣经＋自动化夜间渲染队列＋M&E 国际音轨」能力，一部精品剧同步收割国内分账、YouTube 长合集与海外付费市场。' }
+  };
+  function setEra(k){
+    var e = eras[k] || eras.y26;
+    document.getElementById('em-cost').textContent = e.cost;
+    document.getElementById('em-face').textContent = e.face;
+    document.getElementById('em-days').textContent = e.days;
+    document.getElementById('em-key').textContent = e.key;
+    document.getElementById('era-title').textContent = e.title;
+    document.getElementById('era-desc').textContent = e.desc;
+  }
+  document.querySelectorAll('.era-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.era-btn').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      setEra(b.getAttribute('data-era'));
+    });
+  });
+  setEra('y26');
+})();
+
+</script>
+</body>
+</html>

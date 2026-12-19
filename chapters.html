@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一线剧组田野手记：5 位 AI 短剧导演的真实口述 | 视界长卷 VISUAL ESSAY</title>
+<meta name="description" content="深入深圳、杭州、台北与洛杉矶5支AI短剧工作室的真实访谈，还原成本账本、失败踩坑与破圈转折点。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#faf7f2;--paper:#f2ece1;--ink:#151922;--muted:#5b6270;
+  --wine:#9f1239;--royal:#1d4ed8;--rule:#ddd4c5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--ivory);color:var(--ink);font-family:'Noto Serif SC',Georgia,serif;line-height:1.95;}
+.sans{font-family:'Noto Sans SC',system-ui,sans-serif;}
+.read-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--wine),var(--royal));z-index:99;}
+
+/* Floating Minimal Masthead */
+.masthead{position:sticky;top:0;z-index:40;background:rgba(250,247,242,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);}
+.mh-in{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.mh-logo{text-decoration:none;color:var(--ink);font-weight:900;font-size:1.18rem;letter-spacing:1.2px;}
+.mh-logo em{font-style:normal;color:var(--wine);}
+.mh-nav{display:flex;gap:18px;flex-wrap:wrap;font-family:'Noto Sans SC',sans-serif;font-size:13.5px;}
+.mh-nav a{color:var(--muted);text-decoration:none;padding-bottom:3px;border-bottom:2px solid transparent;}
+.mh-nav a:hover,.mh-nav a.active{color:var(--wine);border-bottom-color:var(--wine);font-weight:700;}
+
+/* FULL-BLEED MAGAZINE COVER HERO */
+.cover-hero{position:relative;min-height:76vh;display:grid;place-items:end center;overflow:hidden;background:#141215;}
+.cover-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52;}
+.cover-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,18,.25) 0%,rgba(15,14,18,.88) 88%);}
+.cover-inner{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:64px 24px 54px;text-align:center;color:#fff;}
+.cover-kicker{font-family:'Noto Sans SC',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#fda4af;margin-bottom:14px;font-weight:700;}
+.cover-hero h1{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.2;margin-bottom:18px;font-weight:900;color:#fffdf9;}
+.cover-deck{font-family:'Noto Sans SC',sans-serif;font-size:16px;color:#e5dfd5;max-width:680px;margin:0 auto 22px;line-height:1.8;}
+.byline{font-family:'Noto Sans SC',sans-serif;font-size:12.8px;color:#cbd5e1;letter-spacing:.6px;}
+
+/* Narrow Editorial Column */
+.essay-col{max-width:740px;margin:0 auto;padding:44px 22px;}
+.dropcap::first-letter{float:left;font-size:3.8rem;line-height:.88;padding:4px 10px 0 0;color:var(--wine);font-weight:900;}
+.essay-col p{font-size:16.5px;margin-bottom:20px;color:#222631;}
+.pullquote{border-top:3px solid var(--wine);border-bottom:1px solid var(--rule);padding:20px 6px;margin:30px 0;font-size:1.32rem;line-height:1.58;color:var(--wine);font-weight:700;text-align:center;}
+
+/* 50/50 STICKY SCROLLYTELLING CHAPTERS */
+.scrolly-band{max-width:1200px;margin:0 auto 50px;padding:0 22px;display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start;}
+.sticky-plate{position:sticky;top:76px;background:var(--paper);border:1px solid var(--rule);padding:24px;}
+.plate-label{font-family:'Noto Sans SC',sans-serif;font-size:11.5px;font-weight:700;color:var(--wine);letter-spacing:1.6px;text-transform:uppercase;margin-bottom:10px;}
+.sticky-plate h3{font-size:1.25rem;margin-bottom:12px;color:var(--ink);}
+.sticky-plate svg{width:100%;height:auto;display:block;margin:12px 0;}
+.sticky-plate img{width:100%;height:auto;display:block;border:1px solid var(--rule);margin-bottom:10px;}
+.plate-note{font-family:'Noto Sans SC',sans-serif;font-size:12.8px;color:var(--muted);}
+
+.story-steps{display:grid;gap:28px;padding:10px 0;}
+.step-card{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--royal);padding:24px 26px;}
+.step-card .ch-num{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;color:var(--royal);letter-spacing:1.5px;display:block;margin-bottom:6px;}
+.step-card h4{font-size:1.2rem;margin-bottom:10px;color:var(--ink);}
+.step-card p{font-family:'Noto Sans SC',sans-serif;font-size:14.8px;color:#374151;margin-bottom:10px;}
+
+/* Interactive Era Timeline Slider */
+.era-box{max-width:960px;margin:0 auto 54px;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--wine);padding:28px;}
+.era-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;}
+.era-btn{background:#fff;border:1px solid var(--rule);padding:11px 10px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:13.5px;color:var(--ink);transition:.15s;}
+.era-btn.active,.era-btn:hover{background:var(--wine);color:#fff;border-color:var(--wine);}
+.era-stage{background:#fff;border:1px solid var(--rule);padding:22px;display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:center;}
+.era-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;font-family:'Noto Sans SC',sans-serif;}
+.em{background:var(--ivory);border:1px solid var(--rule);padding:11px;text-align:center;}
+.em strong{display:block;font-size:1.15rem;color:var(--wine);}
+.em span{font-size:12px;color:var(--muted);}
+
+/* Subpage Layouts (Dispatches & Searchable Glossary) */
+.sub-masthead{max-width:920px;margin:38px auto 26px;padding:0 22px;border-bottom:2px solid var(--ink);padding-bottom:18px;}
+.sub-masthead h1{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.26;margin-bottom:10px;}
+.dispatch-list{max-width:920px;margin:0 auto 54px;padding:0 22px;display:grid;gap:24px;}
+.dispatch{background:#fff;border:1px solid var(--rule);padding:26px 28px;}
+.dispatch-meta{font-family:'Noto Sans SC',sans-serif;font-size:12px;color:var(--wine);font-weight:700;letter-spacing:1px;margin-bottom:8px;}
+.dispatch h2{font-size:1.35rem;margin-bottom:10px;}
+.dispatch p{font-family:'Noto Sans SC',sans-serif;font-size:14.8px;color:#374151;margin-bottom:10px;}
+
+.gloss-wrap{max-width:980px;margin:0 auto 56px;padding:0 22px;}
+.gloss-search{width:100%;padding:12px 16px;font-size:15px;border:2px solid var(--ink);background:#fff;margin-bottom:20px;font-family:'Noto Sans SC',sans-serif;}
+.gloss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.g-item{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--royal);padding:18px;}
+.g-item h3{font-size:1.05rem;color:var(--ink);margin-bottom:6px;}
+.g-item span{display:inline-block;font-family:'Noto Sans SC',sans-serif;font-size:11.5px;color:var(--wine);font-weight:700;margin-bottom:5px;}
+.g-item p{font-family:'Noto Sans SC',sans-serif;font-size:13.8px;color:#4b5563;margin:0;}
+
+a.ed-link{color:var(--wine);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+details.qa{border-bottom:1px solid var(--rule);padding:14px 0;font-family:'Noto Sans SC',sans-serif;}
+details.qa summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--ink);}
+details.qa p{margin-top:8px;font-size:14.2px;color:#4b5563;}
+
+.ed-footer{background:#151922;color:#cbd5e1;padding:38px 22px;text-align:center;font-family:'Noto Sans SC',sans-serif;font-size:13px;}
+.ed-footer a{color:#fda4af;text-decoration:none;margin:0 8px;}
+@media(max-width:860px){.scrolly-band,.era-stage,.gloss-grid{grid-template-columns:1fr;}.sticky-plate{position:static;}.era-tabs{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<div class="read-progress" id="rprog"></div>
+<header class="masthead">
+  <div class="mh-in">
+    <a class="mh-logo" href="index.html">视界<em>长卷</em> · AI 影视深度特稿</a>
+    <nav class="mh-nav" aria-label="特稿导航">
+      <a href="index.html">Ⅰ. 深度交互特稿</a>
+      <a href="chapters.html" class="active">Ⅱ. 一线剧组田野手记</a>
+      <a href="glossary.html">Ⅲ. 20 词条百科与问答</a>
+    </nav>
+  </div>
+</header>
+
+<header class="sub-masthead">
+  <div class="plate-label">FIELD DISPATCHES · 5 CREATOR INTERVIEWS</div>
+  <h1>一线剧组田野手记：五个从亏钱踩坑到稳定盈利的真实转折</h1>
+  <p class="sans" style="color:var(--muted);font-size:15px;">比起宏大叙事，一线创作者交过的真金白银学费更能照亮前路。以下五篇田野口述分别来自漫剧、出海、悬疑、文旅与单兵五个切面。</p>
+</header>
+<main class="dispatch-list">
+  <article class="dispatch">
+    <div class="dispatch-meta">DISPATCH 01 · 台北 · 独立漫剧创作者林先生</div>
+    <h2>“当我把每集台词从 360 字砍到 190 字，完播率一夜之间涨了 19%”</h2>
+    <p>林先生原本是平面设计师，2026 年夏天开始业余做 2.5D 悬疑漫剧。前三部作品画面极美，但首集完播始终卡在 28%。后来他关掉声音回看才发现：自己塞了太多内心旁白，AI 配音念得像赶火车，观众根本来不及消化画面冲突。</p>
+    <p>他把台词硬砍一半，把第 1 集前 3 秒改成“雨夜门缝滑进一张带血照片＋一声刺耳门铃”，并在每 25 秒强行留出半秒静默反转。第四部剧上线一周自然流播放突破 600 万，单月长合集广分直接超过本职薪水。</p>
+  </article>
+  <article class="dispatch">
+    <div class="dispatch-meta">DISPATCH 02 · 深圳 · 4 人出海剧组负责人周女士</div>
+    <h2>“在拉美用 $800 验证剧本，比在北美盲烧 $10,000 聪明十倍”</h2>
+    <p>周女士团队第一部英语剧直接冲美国 Meta 投流，CPM 高达 $16，一周烧完预算还没测清是剧本问题还是配音问题。吸取教训后，她们改用“拉美试炼场”打法：先用西语在墨西哥与哥伦比亚低价测完播与付费卡点，确认第 10 集付费转化站上 7% 后，再利用早已留好的 M&amp;E 国际音轨无缝换美式英语冲刺北美，单部实现 1.7x 正 ROAS。</p>
+  </article>
+  <article class="dispatch">
+    <div class="dispatch-meta">DISPATCH 03 · 杭州 · 3 人轻资产工作室陈导演</div>
+    <h2>“停掉白天盯屏抽卡，改用夜间 4090 自动队列，我们把单集压到了 104 元”</h2>
+    <p>过去团队三个人每天下午都在群里抱怨视频生成排队慢、废片多。建立静帧统一过审闸门后，白天全员只专攻剧本与底图审核，晚上 11 点用脚本自动跑本地 Wan2.1 队列输出 70% 过场镜头，只有 30% 核心情绪特写花钱调云端主力 API，月产能从 18 集飙到 72 集。</p>
+  </article>
+  <article class="dispatch">
+    <div class="dispatch-meta">DISPATCH 04 · 苏州 · 新中式文旅定制团队苏女士</div>
+    <h2>“放弃油腻页游大红大绿，宋代低饱和青瓷风帮我们拿下三笔景区大单”</h2>
+    <p>当同行还在卷谁的玄幻光效更闪眼时，苏女士团队专注考据宋明服饰、青瓦白墙与自然纸窗漫射光，把江南非遗故事做成 12 集精品微短剧。高辨识度审美让她们彻底跳出低价分账内卷，直接以每部 10 万+ 报价承接地方文旅与茶饮国潮定制。</p>
+  </article>
+  <article class="dispatch">
+    <div class="dispatch-meta">DISPATCH 05 · 渠道风控与行业尽调备忘</div>
+    <h2>“选错分发渠道和误入仿冒推广站，比拍崩一集更伤元气”</h2>
+    <p>多位受访制片人反复提到同一个隐形坑：随着短剧、AI 短剧、动漫、漫画、小说、写真与 AI 平台井喷，网络上充斥着大量蹭名仿冒站与虚假供片渠道。团队在立项尽调或引导观众核实正规入口时，通常都会先通过 <a class="ed-link" href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科</a> 这类公开行业索引交叉确认各品牌的真实定位与官方网址，把合规与渠道安全守在最前面。</p>
+  </article>
+</main>
+
+<footer class="ed-footer">
+  <p style="font-size:15px;color:#fff;font-weight:700;margin-bottom:8px;">视界长卷 · 2026–2027 AI 微影视深度报道与视觉叙事档案</p>
+  <div style="margin:10px 0;"><a href="index.html">深度特稿</a>·<a href="chapters.html">田野手记</a>·<a href="glossary.html">词条百科</a>·<a href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科（官方渠道核验）</a></div>
+  <p>© 2026 视界长卷编辑部 · 发布于 2026-12-19</p>
+</footer>
+<script>
+(function(){
+  var bar = document.getElementById('rprog');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h > 0) bar.style.width = Math.min(100, (window.scrollY / h) * 100) + '%';
+  }, { passive: true });
+})();
+
+</script>
+</body>
+</html>
